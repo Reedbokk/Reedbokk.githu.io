@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Motopartes RIN SRL - Tienda profesional de motos, bicicletas y accesorios. Encuentra la mejor calidad y asesoramiento experto.">
+    <meta name="keywords" content="motos, bicicletas, accesorios, tienda, vehículos, Motopartes RIN">
+    <title>Motopartes RIN SRL</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome (Íconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="rin.ico" type="image/png">
+</head>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #DC0000;
+            --secondary-color: #FF3333;
+            --text-color: #1a1a1a;
+            --bg-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --shadow: rgba(220, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #FF3333;
+            --secondary-color: #DC0000;
+            --text-color: #e0e0e0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(255, 51, 51, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg-color);
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* BOTÓN MODO OSCURO/CLARO */
+        .theme-toggle-btn {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: #e0e0e0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #d0d0d0;
+        }
+
+        [data-theme="dark"] .theme-toggle-btn {
+            background: #2a2a2a;
+            border-color: #3a3a3a;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="dark"] .theme-toggle-slider {
+            left: 30px;
+            background: linear-gradient(135deg, #4A5568, #2D3748);
+        }
+
+        .theme-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-color);
+            white-space: nowrap;
+            margin-right: 8px;
+        }
+
+        /* CARRUSEL ESTILO MERCADO LIBRE */
+        .ml-carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .ml-carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+
+        .ml-carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+        }
+
+        .ml-carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .ml-carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ml-carousel-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem;
+            color: white;
+        }
+
+        .ml-carousel-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .ml-carousel-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Botones de navegación estilo ML */
+        .ml-carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        [data-theme="dark"] .ml-carousel-btn {
+            background: rgba(40, 40, 40, 0.95);
+        }
+
+        .ml-carousel-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .ml-carousel-btn-prev {
+            left: 20px;
+        }
+
+        .ml-carousel-btn-next {
+            right: 20px;
+        }
+
+        .ml-carousel-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-color);
+        }
+
+        /* Indicadores estilo ML */
+        .ml-carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .ml-carousel-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ml-carousel-indicator.active {
+            width: 24px;
+            border-radius: 4px;
+            background: white;
+        }
+
+        /* Indicador de modo edición */
+        .edit-indicator {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(220, 0, 0, 0.4);
+            z-index: 999;
+            opacity: 0;
+            transform: translateX(120%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .edit-indicator.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Modo edición activo */
+        .edit-mode-images .product-image-container,
+        .edit-mode-images .logo-image,
+        .edit-mode-images .ml-carousel-slide {
+            position: relative;
+            border: 2px dashed var(--primary-color);
+            cursor: pointer;
+        }
+
+        .edit-mode-images .product-image-container:hover::after,
+        .edit-mode-images .logo-image:hover::after,
+        .edit-mode-images .ml-carousel-slide:hover::after {
+            content: '📷 Cambiar';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(220, 0, 0, 0.95);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .edit-mode-texts [data-text-id] {
+            background: rgba(220, 0, 0, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 2px dashed var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-mode-texts [data-text-id]:hover {
+            background: rgba(220, 0, 0, 0.2);
+            transform: scale(1.02);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow);
+            border-color: var(--primary-color);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #ddd;
+        }
+
+        .product-image-container {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-carousel {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .brand-track {
+            display: flex;
+            animation: scroll 30s linear infinite;
+        }
+
+        .brand-track:hover {
+            animation-play-state: paused;
+        }
+
+        .brand-item {
+            flex: 0 0 150px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 2rem;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .brand-item:hover {
+            opacity: 1;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        footer {
+            background: var(--card-bg);
+            margin-top: 5rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .map-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .map-container.active {
+            max-height: 600px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--bg-color);
+            padding: 1rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 1rem 2rem;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .logo-image {
+                width: 40px;
+                height: 40px;
+            }
+
+            .theme-label {
+                display: none;
+            }
+
+            .ml-carousel-wrapper {
+                height: 300px;
+            }
+
+            .ml-carousel-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .ml-carousel-btn {
+                width: 36px;
+                height: 36px;
+            }
+
+            .ml-carousel-btn-prev {
+                left: 10px;
+            }
+
+            .ml-carousel-btn-next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Indicador de modo edición -->
+    <div class="edit-indicator" id="editIndicator">
+        <span id="editIndicatorText">Modo Edición</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="logo-container">
+                <img 
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23DC0000'/%3E%3Cpath d='M30 50 L50 30 L70 50 L50 70 Z' fill='%23FFF'/%3E%3C/svg%3E" 
+                    alt="Motopartes RIN Logo" 
+                    class="logo-image"
+                    id="logoImage"
+                    data-image-id="logo"
+                    title="Haz clic para cambiar el logo"
+                >
+                <div class="logo-text">Motopartes RIN SRL</div>
+            </div>
+            
+            <div class="desktop-nav hidden md:flex items-center gap-6">
+                <a href="#motos" class="nav-link">MOTOS</a>
+                <a href="#bicicletas" class="nav-link">BICICLETAS</a>
+                <a href="#accesorios" class="nav-link">ACCESORIOS</a>
+                <a href="#ubicaciones" class="nav-link">UBICACIONES</a>
+                
+                <div class="flex items-center gap-2">
+                    <span class="theme-label" id="themeLabel">Claro</span>
+                    <div class="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema">
+                        <div class="theme-toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="md:hidden" onclick="toggleMobileMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#motos" class="block py-2 nav-link">MOTOS</a>
+            <a href="#bicicletas" class="block py-2 nav-link">BICICLETAS</a>
+            <a href="#accesorios" class="block py-2 nav-link">ACCESORIOS</a>
+            <a href="#ubicaciones" class="block py-2 nav-link">UBICACIONES</a>
+            <div class="py-2 flex items-center gap-3">
+                <span class="theme-label" id="themeLabelMobile">Claro</span>
+                <div class="theme-toggle-btn" onclick="toggleTheme()">
+                    <div class="theme-toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section con Carrusel Mercado Libre Style -->
+    <section class="hero">
+        <div class="container mx-auto px-4">
+            <div class="ml-carousel-container">
+                <div class="ml-carousel-wrapper">
+                    <div class="ml-carousel-track" id="carouselTrack">
+                        <!-- Slide 1 -->
+                        <div class="ml-carousel-slide" data-image-id="carousel-1">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23DC0000;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23FF3333;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad1)' width='1200' height='400'/%3E%3Cpath d='M300 300 Q450 200 600 200 T900 200' stroke='white' stroke-width='15' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='300' cy='300' r='50' fill='%23222'/%3E%3Ccircle cx='300' cy='300' r='25' fill='%23555'/%3E%3Ccircle cx='900' cy='200' r='50' fill='%23222'/%3E%3Ccircle cx='900' cy='200' r='25' fill='%23555'/%3E%3Ctext x='100' y='100' font-family='Arial' font-size='60' font-weight='bold' fill='white'%3EMOTOS%3C/text%3E%3Ctext x='100' y='150' font-family='Arial' font-size='30' fill='white' opacity='0.9'%3EDEPORTIVAS%3C/text%3E%3C/svg%3E" alt="Motos Deportivas">
+                            <div class="ml-carousel-content">
+                                <h3 data-text-id="carousel-1-title">Motos Deportivas</h3>
+                                <p data-text-id="carousel-1-desc">Máxima potencia y diseño aerodinámico</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="ml-carousel-slide" data-image-id="carousel-2">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cdefs%3E%3ClinearGradient id='grad2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2328A745;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2320C997;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad2)' width='1200' height='400'/%3E%3Cpath d='M250 280 L400 180 L550 280' stroke='white' stroke-width='12' fill='none'/%3E%3Ccircle cx='250' cy='280' r='45' fill='none' stroke='white' stroke-width='8'/%3E%3Ccircle cx='550' cy='280' r='45' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='650' y='120' font-family='Arial' font-size='60' font-weight='bold' fill='white'%3EBICICLETAS%3C/text%3E%3Ctext x='650' y='170' font-family='Arial' font-size='30' fill='white' opacity='0.9'%3EPREMIUM%3C/text%3E%3C/svg%3E" alt="Bicicletas Premium">
+                            <div class="ml-carousel-content">
+                                <h3 data-text-id="carousel-2-title">Bicicletas Premium</h3>
+                                <p data-text-id="carousel-2-desc">Tecnología de vanguardia para ciclistas exigentes</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="ml-carousel-slide" data-image-id="carousel-3">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cdefs%3E%3ClinearGradient id='grad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF6B35;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23F7931E;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad3)' width='1200' height='400'/%3E%3Ccircle cx='300' cy='200' r='80' fill='white' opacity='0.3'/%3E%3Cpath d='M280 180 L320 220 M320 180 L280 220' stroke='white' stroke-width='8'/%3E%3Crect x='500' y='150' width='100' height='100' fill='white' opacity='0.3' rx='10'/%3E%3Ctext x='700' y='150' font-family='Arial' font-size='60' font-weight='bold' fill='white'%3EACCESORIOS%3C/text%3E%3Ctext x='700' y='200' font-family='Arial' font-size='30' fill='white' opacity='0.9'%3EPROFESIONALES%3C/text%3E%3C/svg%3E" alt="Accesorios">
+                            <div class="ml-carousel-content">
+                                <h3 data-text-id="carousel-3-title">Accesorios Profesionales</h3>
+                                <p data-text-id="carousel-3-desc">Todo lo que necesitas para tu aventura</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="ml-carousel-slide" data-image-id="carousel-4">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cdefs%3E%3ClinearGradient id='grad4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%236C63FF;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233F51B5;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad4)' width='1200' height='400'/%3E%3Cpath d='M200 250 Q350 150 500 200 T800 250' stroke='white' stroke-width='12' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='200' cy='250' r='40' fill='%23FFD700'/%3E%3Ccircle cx='800' cy='250' r='40' fill='%23FFD700'/%3E%3Ctext x='100' y='100' font-family='Arial' font-size='60' font-weight='bold' fill='white'%3EREPUESTOS%3C/text%3E%3Ctext x='100' y='150' font-family='Arial' font-size='30' fill='white' opacity='0.9'%3ECALIDAD GARANTIZADA%3C/text%3E%3C/svg%3E" alt="Repuestos">
+                            <div class="ml-carousel-content">
+                                <h3 data-text-id="carousel-4-title">Repuestos Originales</h3>
+                                <p data-text-id="carousel-4-desc">Las mejores marcas del mercado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de navegación -->
+                    <button class="ml-carousel-btn ml-carousel-btn-prev" onclick="carouselPrev()">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <button class="ml-carousel-btn ml-carousel-btn-next" onclick="carouselNext()">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Indicadores -->
+                    <div class="ml-carousel-indicators" id="carouselIndicators"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="motos" class="py-20 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 fade-in" data-text-id="motos-title">Nuestras Motos</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="product-card fade-in">
+                <div class="product-image-container" style="height: 200px;" data-image-id="moto-1">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23e0e0e0' width='400' height='300'/%3E%3Cpath d='M100 200 L200 150 L300 200' stroke='%23DC0000' stroke-width='8' fill='none'/%3E%3Ccircle cx='100' cy='200' r='40' fill='%23333'/%3E%3Ccircle cx='300' cy='200' r='40' fill='%23333'/%3E%3C/svg%3E" alt="Moto Deportiva" class="product-image">
+                </div>
+                <h3 class="text-xl font-semibold mt-4 mb-2" data-text-id="moto-1-title">Moto Deportiva Elite</h3>
+                <p class="text-gray-600 dark:text-gray-400" data-text-id="moto-1-desc">Potencia y diseño aerodinámico para máximo rendimiento en carretera.</p>
+            </div>
+            <div class="product-card fade-in" style="transition-delay: 0.1s;">
+                <div class="product-image-container" style="height: 200px;" data-image-id="moto-2">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23d0d0d0' width='400' height='300'/%3E%3Cpath d='M80 180 L180 140 L320 180' stroke='%23000' stroke-width='8' fill='none'/%3E%3Ccircle cx='80' cy='180' r='45' fill='%23222'/%3E%3Ccircle cx='320' cy='180' r='45' fill='%23222'/%3E%3C/svg%3E" alt="Moto Cruiser" class="product-image">
+                </div>
+                <h3 class="text-xl font-semibold mt-4 mb-2" data-text-id="moto-2-title">Cruiser Classic</h3>
+                <p class="text-gray-600 dark:text-gray-400" data-text-id="moto-2-desc">Comodidad y estilo para viajes largos con diseño atemporal.</p>
+            </div>
+            <div class="product-card fade-in" style="transition-delay: 0.2s;">
+                <div class="product-image-container" style="height: 200px;" data-image-id="moto-3">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23c8c8c8' width='400' height='300'/%3E%3Cpath d='M120 190 L200 160 L280 190' stroke='%23DC0000' stroke-width='8' fill='none'/%3E%3Ccircle cx='120' cy='190' r='38' fill='%23111'/%3E%3Ccircle cx='280' cy='190' r='38' fill='%23111'/%3E%3C/svg%3E" alt="Moto Adventure" class="product-image">
+                </div>
+                <h3 class="text-xl font-semibold mt-4 mb-2" data-text-id="moto-3-title">Adventure Pro</h3>
+                <p class="text-gray-600 dark:text-gray-400" data-text-id="moto-3-desc">Preparada para cualquier terreno, la compañera perfecta de aventuras.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bicicletas Section -->
+    <section id="bicicletas" class="py-20 bg-gradient-to-b from-transparent to-gray-50 dark:to-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 fade-in" data-text-id="bicis-title">Bicicletas Premium</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="product-card fade-in">
+                    <div class="product-image-container" style="height: 200px;" data-image-id="bici-1">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23f5f5f5' width='400' height='300'/%3E%3Cpath d='M100 180 L200 120 L300 180' stroke='%23DC0000' stroke-width='6' fill='none'/%3E%3Ccircle cx='100' cy='180' r='35' fill='none' stroke='%23333' stroke-width='4'/%3E%3Ccircle cx='300' cy='180' r='35' fill='none' stroke='%23333' stroke-width='4'/%3E%3C/svg%3E" alt="Bicicleta de Ruta" class="product-image">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4 mb-2" data-text-id="bici-1-title">Bicicleta de Ruta</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="bici-1-desc">Ligera y aerodinámica para ciclistas de alto rendimiento.</p>
+                </div>
+                <div class="product-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="product-image-container" style="height: 200px;" data-image-id="bici-2">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ececec' width='400' height='300'/%3E%3Cpath d='M90 190 L200 130 L310 190' stroke='%2328A745' stroke-width='6' fill='none'/%3E%3Ccircle cx='90' cy='190' r='40' fill='none' stroke='%23222' stroke-width='5'/%3E%3Ccircle cx='310' cy='190' r='40' fill='none' stroke='%23222' stroke-width='5'/%3E%3C/svg%3E" alt="Mountain Bike" class="product-image">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4 mb-2" data-text-id="bici-2-title">Mountain Bike</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="bici-2-desc">Suspensión avanzada para dominar cualquier sendero.</p>
+                </div>
+                <div class="product-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="product-image-container" style="height: 200px;" data-image-id="bici-3">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23e5e5e5' width='400' height='300'/%3E%3Cpath d='M110 185 L200 140 L290 185' stroke='%23DC0000' stroke-width='6' fill='none'/%3E%3Ccircle cx='110' cy='185' r='37' fill='none' stroke='%23444' stroke-width='4'/%3E%3Ccircle cx='290' cy='185' r='37' fill='none' stroke='%23444' stroke-width='4'/%3E%3C/svg%3E" alt="Bicicleta Urbana" class="product-image">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4 mb-2" data-text-id="bici-3-title">Bicicleta Urbana</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="bici-3-desc">Estilo y funcionalidad para la ciudad moderna.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accesorios Section -->
+    <section id="accesorios" class="py-20 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 fade-in" data-text-id="accesorios-title">
+            Accesorios Profesionales
+        </h2>
+        
+        <div class="grid md:grid-cols-4 gap-6">
+            <div class="product-card fade-in text-center">
+                <div class="text-6xl text-red-600 mb-4 transition-transform duration-300 hover:scale-110">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <h3 class="text-lg font-semibold mb-2" data-text-id="acc-1-title">Cascos</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400" data-text-id="acc-1-desc">Protección y estilo en cada viaje</p>
+            </div>
+    
+            <div class="product-card fade-in text-center" style="transition-delay: 0.1s;">
+                <div class="text-6xl text-blue-500 mb-4 transition-transform duration-300 hover:scale-110">
+                    <i class="fa-solid fa-hand-fist"></i>
+                </div>
+                <h3 class="text-lg font-semibold mb-2" data-text-id="acc-2-title">Guantes</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400" data-text-id="acc-2-desc">Agarre, comodidad y seguridad</p>
+            </div>
+    
+            <div class="product-card fade-in text-center" style="transition-delay: 0.2s;">
+                <div class="text-6xl text-green-500 mb-4 transition-transform duration-300 hover:scale-110">
+                    <i class="fa-solid fa-person-biking"></i>
+                </div>
+                <h3 class="text-lg font-semibold mb-2" data-text-id="acc-3-title">Indumentaria</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400" data-text-id="acc-3-desc">Confort y tecnología deportiva</p>
+            </div>
+    
+            <div class="product-card fade-in text-center" style="transition-delay: 0.3s;">
+                <div class="text-6xl text-yellow-500 mb-4 transition-transform duration-300 hover:scale-110">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <h3 class="text-lg font-semibold mb-2" data-text-id="acc-4-title">Repuestos</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400" data-text-id="acc-4-desc">Rendimiento y calidad garantizada</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Carousel -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 fade-in" data-text-id="brands-title">
+                Las marcas que mueven nuestra pasión
+            </h2>
+            
+            <div class="brand-carousel">
+                <div class="brand-track">
+                    <div class="brand-item"><div class="text-3xl font-bold">ATLANTIC</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">BHÍ</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">BRONCO</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">CASTROL</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">CATIMOTO</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">CKM</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">DINI</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">FORTE</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">HADA</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">HONDA</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">JUSANI</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">KISHO</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">OSAKA</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">PIETCARD</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">PIRELLI</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">PLASTICA VC</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">PRO TORK</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">SHELL</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">STANDARD</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">T-FORCE</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">YAMAHO</div></div>
+                    <div class="brand-item"><div class="text-3xl font-bold">YAMAHA</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicaciones Section -->
+    <section id="ubicaciones" class="py-20 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-8 fade-in" data-text-id="ubicaciones-title">Nuestras Sucursales</h2>
+        <div class="text-center mb-8">
+            <button onclick="toggleMap()" style="background-color: var(--primary-color);" class="text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition">
+                Ver Ubicaciones en Mapa
+            </button>
+        </div>
+        
+        <div class="map-container" id="mapContainer">
+            <iframe 
+                src="https://maps.app.goo.gl/xGmT49UZMNAHN6bu8"
+                width="100%" 
+                height="500" 
+                style="border:0; border-radius: 12px;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <span class="whatsapp-tooltip">¿En qué te ayudamos?</span>
+        <a href="https://wa.me/54386580037" target="_blank">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Visit Counter Modal -->
+    <div class="modal" id="visitModal">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">Contador de Visitas</h3>
+            <p class="text-5xl font-bold mb-4" style="color: var(--primary-color);" id="visitCount">0</p>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">Gracias por visitarnos</p>
+            <button onclick="closeModal()" style="background-color: var(--primary-color);" class="text-white px-6 py-2 rounded-full font-semibold hover:opacity-90 transition">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Motopartes RIN SRL</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="footer-desc">Tu destino de confianza para motos, bicicletas y accesorios premium.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-text-id="footer-horarios">Horarios</h4>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="footer-h1">Lunes a Viernes: 9:00 - 19:00</p>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="footer-h2">Sábados: 9:00 - 14:00</p>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="footer-h3">Domingos: Cerrado</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-text-id="footer-contacto">Contacto</h4>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2" data-text-id="footer-tel">
+                        <strong>Tel:</strong> +54 381 123-4567
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400" data-text-id="footer-email">
+                        <strong>Email:</strong> info@motopartesrin.com
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-text-id="footer-redes">Síguenos</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/motopartesrinsrl/" target="_blank" class="social-icon">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/motopartesrinsrl" target="_blank" class="social-icon">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@motopartesrinsrl?_t=ZM-90j1jEC7g8O&_r=1" target="_blank" class="social-icon">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-300 dark:border-gray-700 mt-8 pt-8 text-center text-gray-600 dark:text-gray-400">
+                <p data-text-id="footer-copy">&copy; 2025 Motopartes RIN SRL. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== ESTADO Y ALMACENAMIENTO =====
+        let imageEditMode = false;
+        let textEditMode = false;
+        
+        const contentData = {
+            images: JSON.parse(localStorage.getItem('siteImages') || '{}'),
+            texts: JSON.parse(localStorage.getItem('siteTexts') || '{}')
+        };
+
+        // ===== CARRUSEL ESTILO MERCADO LIBRE =====
+        let currentSlide = 0;
+        let autoplayInterval;
+        const AUTOPLAY_DELAY = 5000;
+        const slides = document.querySelectorAll('.ml-carousel-slide');
+        const totalSlides = slides.length;
+
+        function initCarousel() {
+            createIndicators();
+            updateCarousel();
+            startAutoplay();
+            
+            // Pausar autoplay al hacer hover
+            const carouselContainer = document.querySelector('.ml-carousel-container');
+            carouselContainer.addEventListener('mouseenter', stopAutoplay);
+            carouselContainer.addEventListener('mouseleave', startAutoplay);
+            
+            // Soporte para touch/swipe en móviles
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            carouselContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            carouselContainer.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                if (touchEndX < touchStartX - 50) carouselNext();
+                if (touchEndX > touchStartX + 50) carouselPrev();
+            }
+        }
+
+        function createIndicators() {
+            const indicatorsContainer = document.getElementById('carouselIndicators');
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'ml-carousel-indicator';
+                if (i === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => goToSlide(i));
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Actualizar indicadores
+            const indicators = document.querySelectorAll('.ml-carousel-indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function carouselNext() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+            resetAutoplay();
+        }
+
+        function carouselPrev() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+            resetAutoplay();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+            resetAutoplay();
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            autoplayInterval = setInterval(carouselNext, AUTOPLAY_DELAY);
+        }
+
+        function stopAutoplay() {
+            if (autoplayInterval) {
+                clearInterval(autoplayInterval);
+                autoplayInterval = null;
+            }
+        }
+
+        function resetAutoplay() {
+            stopAutoplay();
+            startAutoplay();
+        }
+
+        // Inicializar carrusel
+        initCarousel();
+
+        // ===== CONTADOR DE VISITAS =====
+        let visitCount = parseInt(localStorage.getItem('visitCount') || '0');
+        visitCount++;
+        localStorage.setItem('visitCount', visitCount.toString());
+        document.getElementById('visitCount').textContent = visitCount;
+
+        // ===== CARGAR CONTENIDO GUARDADO =====
+        function loadSavedContent() {
+            Object.keys(contentData.images).forEach(id => {
+                const container = document.querySelector(`[data-image-id="${id}"]`);
+                if (container) {
+                    const img = container.tagName === 'IMG' ? container : container.querySelector('img');
+                    if (img) img.src = contentData.images[id];
+                }
+            });
+
+            Object.keys(contentData.texts).forEach(id => {
+                const el = document.querySelector(`[data-text-id="${id}"]`);
+                if (el) el.textContent = contentData.texts[id];
+            });
+        }
+
+        loadSavedContent();
+
+        // ===== TEMA CLARO/OSCURO =====
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            updateThemeUI(newTheme);
+        }
+
+        function updateThemeUI(theme) {
+            const label = theme === 'dark' ? 'Oscuro' : 'Claro';
+            
+            document.getElementById('themeLabel').textContent = label;
+            document.getElementById('themeLabelMobile').textContent = label;
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeUI(savedTheme);
+
+        // ===== MANEJO DE IMÁGENES =====
+        function handleImageClick(e) {
+            if (!imageEditMode) return;
+            
+            const container = e.target.closest('[data-image-id]');
+            if (!container) return;
+            
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            
+            input.onchange = (event) => {
+                const file = event.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const imageId = container.getAttribute('data-image-id');
+                        const img = container.tagName === 'IMG' ? container : container.querySelector('img');
+                        
+                        if (img) {
+                            img.src = e.target.result;
+                            contentData.images[imageId] = e.target.result;
+                            localStorage.setItem('siteImages', JSON.stringify(contentData.images));
+                            showNotification(`✅ Imagen actualizada: ${imageId}`);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            
+            input.click();
+        }
+
+        // ===== MANEJO DE TEXTOS =====
+        function handleTextClick(e) {
+            if (!textEditMode) return;
+            
+            const textEl = e.target.closest('[data-text-id]');
+            if (!textEl) return;
+            
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const textId = textEl.getAttribute('data-text-id');
+            const currentText = textEl.textContent.trim();
+            
+            const newText = prompt('Editar texto:', currentText);
+            
+            if (newText !== null && newText.trim() !== '') {
+                textEl.textContent = newText.trim();
+                contentData.texts[textId] = newText.trim();
+                localStorage.setItem('siteTexts', JSON.stringify(contentData.texts));
+                showNotification(`✅ Texto actualizado: ${textId}`);
+            }
+        }
+
+        // ===== MODOS DE EDICIÓN =====
+        function toggleImageEditMode() {
+            imageEditMode = !imageEditMode;
+            
+            if (imageEditMode) {
+                document.body.classList.add('edit-mode-images');
+                if (textEditMode) toggleTextEditMode();
+                showNotification('🖼️ Modo Edición de Imágenes: ACTIVO', 5000);
+            } else {
+                document.body.classList.remove('edit-mode-images');
+                showNotification('🖼️ Modo Edición de Imágenes: DESACTIVADO', 3000);
+            }
+        }
+
+        function toggleTextEditMode() {
+            textEditMode = !textEditMode;
+            
+            if (textEditMode) {
+                document.body.classList.add('edit-mode-texts');
+                if (imageEditMode) toggleImageEditMode();
+                showNotification('✏️ Modo Edición de Textos: ACTIVO', 5000);
+            } else {
+                document.body.classList.remove('edit-mode-texts');
+                showNotification('✏️ Modo Edición de Textos: DESACTIVADO', 3000);
+            }
+        }
+
+        // ===== NOTIFICACIONES =====
+        function showNotification(message, duration = 3000) {
+            const indicator = document.getElementById('editIndicator');
+            const text = document.getElementById('editIndicatorText');
+            
+            text.textContent = message;
+            indicator.classList.add('visible');
+            
+            setTimeout(() => {
+                indicator.classList.remove('visible');
+            }, duration);
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.addEventListener('click', (e) => {
+            handleImageClick(e);
+            handleTextClick(e);
+        });
+
+        // ===== ATAJOS DE TECLADO =====
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.altKey && e.key === '4') {
+                e.preventDefault();
+                toggleImageEditMode();
+            }
+            
+            if (e.ctrlKey && e.altKey && e.key === '6') {
+                e.preventDefault();
+                toggleTextEditMode();
+            }
+            
+            if (e.ctrlKey && e.altKey && (e.key === 'v' || e.key === 'V')) {
+                e.preventDefault();
+                showVisitCounter();
+            }
+
+            // Controles de carrusel con teclado
+            if (e.key === 'ArrowLeft') {
+                carouselPrev();
+            }
+            if (e.key === 'ArrowRight') {
+                carouselNext();
+            }
+        });
+
+        // ===== MOSTRAR CONTADOR DE VISITAS =====
+        function showVisitCounter() {
+            document.getElementById('visitModal').classList.add('active');
+            showNotification('📊 Contador de Visitas', 2000);
+        }
+
+        // ===== ANIMACIONES =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== MAPA =====
+        function toggleMap() {
+            document.getElementById('mapContainer').classList.toggle('active');
+        }
+
+        // ===== MENÚ MÓVIL =====
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        // ===== MODAL =====
+        function closeModal() {
+            document.getElementById('visitModal').classList.remove('active');
+        }
+
+        document.getElementById('visitModal').addEventListener('click', (e) => {
+            if (e.target.id === 'visitModal') closeModal();
+        });
+
+        // ===== SCROLL SUAVE =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== INFO DE CONSOLA =====
+        console.log('%c🏍️ Motopartes RIN SRL', 'font-size: 24px; font-weight: bold; color: #DC0000;');
+        console.log('%c✨ Edición Ilimitada + Carrusel Automático Activado', 'font-size: 16px; color: #666;');
+        console.log('%c\n📸 Ctrl + Alt + 4: Modo Edición Imágenes', 'font-size: 14px; color: #DC0000;');
+        console.log('%c✏️  Ctrl + Alt + 6: Modo Edición Textos', 'font-size: 14px; color: #DC0000;');
+        console.log('%c◀️ ▶️  Flechas: Controlar Carrusel', 'font-size: 14px; color: #DC0000;');
+        console.log('%c\n💡 Carrusel con desplazamiento manual y automático cada 5 segundos', 'font-size: 12px; color: #888;');
+    </script>
+</body>
+</html>
